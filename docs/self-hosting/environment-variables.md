@@ -23,7 +23,7 @@ After changing your `.env` file, run `docker compose up -d` to apply the changes
 | ------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `PAGINATION_TAKE_COUNT`                     | `50`               | Number of links or tags fetched per paginated request.                                                                                                                                                                        |
 | `STORAGE_FOLDER`                            | `data`             | Local folder used for archives, previews, and uploaded files when S3-compatible storage is not configured.                                                                                                                    |
-| `AUTOSCROLL_TIMEOUT`                        | `30`               | Maximum time, in seconds, spent auto-scrolling a page before screenshot/PDF capture continues.                                                                                                                                |
+| `AUTOSCROLL_TIMEOUT`                        | `30`               | Maximum time, in seconds, spent auto-scrolling a page before the screenshot, PDF and webpage captures continue.                                                                                                               |
 | `NEXT_PUBLIC_DISABLE_REGISTRATION`          | `false`            | Disables self-service account registration when set to `true`.                                                                                                                                                                |
 | `NEXT_PUBLIC_CREDENTIALS_ENABLED`           | `true`             | Enables username/password sign-in when not set to `false`.                                                                                                                                                                    |
 | `DISABLE_NEW_SSO_USERS`                     | `false`            | Blocks first-time sign-ins from SSO providers while still allowing already linked SSO accounts to authenticate.                                                                                                               |
@@ -58,7 +58,7 @@ After changing your `.env` file, run `docker compose up -d` to apply the changes
 | `ALLOW_INSECURE_TLS`                        | `false`            | Disables TLS certificate verification for Playwright and server-side fetches. Use only for trusted internal services.                                                                                                         |
 | `NEXT_PUBLIC_USER_CONTENT_DOMAIN`           | -                  | Separate origin used to serve preserved content through short-lived signed URLs, for example `https://content.example.com`.                                                                                                   |
 
-[^1]: When `PLAYWRIGHT_WS_URL` is set, page requests are validated against the internal-address blocklist and then fetched by the remote browser itself. Because the browser resolves DNS on its own, run it on a network segment that cannot reach anything sensitive, the same as any other service that fetches untrusted URLs. Without `PLAYWRIGHT_WS_URL`, all page requests are fetched by the worker with DNS pinned to a validated IP.
+[^1]: When `PLAYWRIGHT_WS_URL` is set, page requests are validated against the internal-address blocklist and then fetched by the remote browser itself. Because the browser resolves DNS on its own, and that check doesn't see everything a page can open (WebSockets started from workers, speculation rules prefetches, WebRTC and WebTransport), run it on a network segment that cannot reach anything sensitive, the same as any other service that fetches untrusted URLs. Without `PLAYWRIGHT_WS_URL`, the local browser fetches pages through a proxy inside the worker that connects only to validated IPs. With `PROXY` set, page requests are fetched by the worker instead and then sent through that proxy.
 
 ## AI Settings
 
@@ -145,14 +145,16 @@ Make sure to define the correct protocol for your SMTP port:
 
 ## Proxy and PDF Settings
 
-| Environment Variable | Default | Description                                                                                                     |
-| -------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `PROXY`              | -       | Proxy URL used for server-side fetches and Playwright browser traffic. HTTP(S) and SOCKS proxies are supported. |
-| `PROXY_USERNAME`     | -       | Optional proxy username.                                                                                        |
-| `PROXY_PASSWORD`     | -       | Optional proxy password.                                                                                        |
-| `PROXY_BYPASS`       | -       | Optional proxy bypass list passed to Playwright for browser requests.                                           |
-| `PDF_MARGIN_TOP`     | `15px`  | Top margin used when generating archived PDFs.                                                                  |
-| `PDF_MARGIN_BOTTOM`  | `15px`  | Bottom margin used when generating archived PDFs.                                                               |
+| Environment Variable | Default | Description                                                                                                         |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `PROXY`              | -       | Proxy URL used for server-side fetches and Playwright browser traffic. HTTP(S) and SOCKS proxies are supported.[^2] |
+| `PROXY_USERNAME`     | -       | Optional proxy username.                                                                                            |
+| `PROXY_PASSWORD`     | -       | Optional proxy password.                                                                                            |
+| `PROXY_BYPASS`       | -       | Optional proxy bypass list passed to Playwright for browser requests.                                               |
+| `PDF_MARGIN_TOP`     | `15px`  | Top margin used when generating archived PDFs.                                                                      |
+| `PDF_MARGIN_BOTTOM`  | `15px`  | Bottom margin used when generating archived PDFs.                                                                   |
+
+[^2]: Some of what a page opens, such as WebSockets started from workers, goes to the proxy without Linkwarden's internal-address check, and hosts in `PROXY_BYPASS` are reached directly. Use a proxy that can't reach your internal network, and keep internal hosts out of `PROXY_BYPASS`.
 
 ## SSO Providers
 

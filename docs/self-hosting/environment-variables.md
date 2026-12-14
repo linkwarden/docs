@@ -58,6 +58,12 @@ After changing your `.env` file, run `docker compose up -d` to apply the changes
 | `ALLOW_INSECURE_TLS`                        | `false`            | Disables TLS certificate verification for Playwright and server-side fetches. Use only for trusted internal services.                                                                                                         |
 | `NEXT_PUBLIC_USER_CONTENT_DOMAIN`           | -                  | Separate origin used to serve preserved content through short-lived signed URLs, for example `https://content.example.com`.                                                                                                   |
 
+### Archiving with remote Chromium
+
+Set `PLAYWRIGHT_WS_URL` in the worker environment to the complete browser-level CDP WebSocket URL. A Playwright server WebSocket speaks a different protocol. For a hosted Chromium example, see [how Cloudbrowser creates a browser CDP connection](https://cloudbrowser.tv/virtual-browser#virtual-browser-automation). Keep any credential-bearing URL in your deployment’s secrets.
+
+The worker opens a new browser context for each archive. Tabs and logins in the remote browser’s default profile are separate from the archive context. For a first check, archive a public page that the browser can reach and open its screenshot or PDF.
+
 [^1]: When `PLAYWRIGHT_WS_URL` is set, page requests are validated against the internal-address blocklist and then fetched by the remote browser itself. Because the browser resolves DNS on its own, run it on a network segment that cannot reach anything sensitive, the same as any other service that fetches untrusted URLs. Without `PLAYWRIGHT_WS_URL`, all page requests are fetched by the worker with DNS pinned to a validated IP.
 
 ## AI Settings

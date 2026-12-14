@@ -31,7 +31,7 @@ You can use various operators to refine your search results. Here are all the ad
 - `collection:` - Search for links in a specific collection.
 - `public:true` - Search for public links.
 - `description:` - Search for links with a specific description.
-- `type:` - Search for links of a specific type (image, url, pdf, etc.).
+- `type:` - Search for links of a specific type: `url`, `pdf`, `image`, or `html`.
 - `pinned:true` - Search for pinned links.
 - `tag:` - Search for links with a specific tag.
 - `!` - Exclude links that match the specified criteria (e.g., `!tag:news` excludes links with the tag "news", and `!draft` excludes links that mention "draft"). See [Leaving Links Out](#leaving-links-out).
@@ -44,6 +44,7 @@ You can use various operators to refine your search results. Here are all the ad
 - `before:2023-01-01` - Find links created before January 1, 2023.
 - `!tag:news` - Find links that do not have the tag "news".
 - `type:pdf` - Find links that are PDFs.
+- `!type:html` - Leave out uploaded HTML files that have no address.
 
 You can also combine these operators to create more complex queries. For example:
 

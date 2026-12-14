@@ -195,13 +195,38 @@ paths:
                 file:
                   type: string
                   format: binary
-                  description: The file to upload (PNG, JPEG, PDF, or HTML).
+                  description: The file to upload (PNG, JPEG, PDF, or HTML), up to 10 MB by default (`NEXT_PUBLIC_MAX_FILE_BUFFER`).
                 url:
                   type: string
                   format: uri
-                  description: Optional source URL used to populate metadata for the newly created link.
+                  maxLength: 2048
+                  description: The address of the page the file was saved from. A link with one is preserved like any other link with that address, and an uploaded HTML file is used to make its other formats. Without one, the link is the file itself, with the type `pdf`, `image` or `monolith`.
+                name:
+                  type: string
+                  maxLength: 2048
+                  description: Defaults to the page's title when there's a `url`, and to the file's name when there isn't.
+                description:
+                  type: string
+                  maxLength: 2048
+                collectionId:
+                  type: integer
+                  description: The collection to add the link to. You need to be able to create links in it.
+                collectionName:
+                  type: string
+                  maxLength: 2048
+                  description: Read when there's no `collectionId`, like `collection.name` in `POST /api/v1/links`. `Unorganized` is your top-level Unorganized collection, and any other name makes a new collection. With neither field, the link goes to Unorganized.
+                tags:
+                  type: array
+                  items:
+                    type: string
+                    maxLength: 50
+                  description: Tag names. Send the field once for each tag.
               required:
                 - file
+            encoding:
+              tags:
+                style: form
+                explode: true
       responses:
         "200":
           description: Archive file successfully uploaded and linked.
@@ -216,7 +241,13 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
-      description: Uploads an archive file, creates a new link for it, and stores it in the authenticated user's default collection.
+        "409":
+          description: You turned on preventing duplicate links and already have a link with this `url`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      description: Uploads a file and creates a new link for it in one request, with the link's name, description, collection and tags. The link is only created once the file is accepted, so a file that's refused (an unsupported type, an empty file or one over the size limit) leaves nothing behind.
   /api/v1/config:
     get:
       tags:
@@ -1144,8 +1175,10 @@ paths:
                     - url
                     - pdf
                     - image
+                    - monolith
                   example: "url"
                   nullable: true
+                  description: Only read when there's no `url`. Use `pdf`, `image` or `monolith` (an HTML file) for a Link you upload a file to afterwards.
                 description:
                   type: string
                   maxLength: 2048
@@ -1700,6 +1733,8 @@ paths:
                   archiveAsPDF:
                     type: boolean
                   archiveAsWaybackMachine:
+                    type: boolean
+                  hideCookieBannersAndAds:
                     type: boolean
                   isPrivate:
                     type: boolean
@@ -3197,6 +3232,8 @@ paths:
                         type: boolean
                       archiveAsWaybackMachine:
                         type: boolean
+                      hideCookieBannersAndAds:
+                        type: boolean
                       isPrivate:
                         type: boolean
                       referredBy:
@@ -3264,7 +3301,7 @@ paths:
       tags:
         - Users
       summary: Get a user by ID
-      description: Returns the authenticated user's account data. Non-admin users may only request their own ID.
+      description: Returns the authenticated user's account data. The ID has to be the authenticated user's own; any other ID returns 401, for the server admin too.
       operationId: getUser
       parameters:
         - name: id
@@ -3326,7 +3363,9 @@ paths:
         other session and revokes all of their access tokens, including the
         token used for this request. When the request is made from a web
         session, the response sets a new session cookie so that browser stays
-        signed in.
+        signed in. Fields left out of the request body, such as `locale` and
+        `image`, keep their current values. The ID has to be the authenticated
+        user's own; any other ID returns 401, for the server admin too.
       operationId: updateUser
       parameters:
         - name: id
@@ -3386,6 +3425,9 @@ paths:
                   type: boolean
                   nullable: true
                 archiveAsWaybackMachine:
+                  type: boolean
+                  nullable: true
+                hideCookieBannersAndAds:
                   type: boolean
                   nullable: true
                 locale:
@@ -3477,6 +3519,9 @@ paths:
                       archiveAsWaybackMachine:
                         type: boolean
                         example: false
+                      hideCookieBannersAndAds:
+                        type: boolean
+                        example: true
                       isPrivate:
                         type: boolean
                         example: false

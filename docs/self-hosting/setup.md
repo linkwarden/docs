@@ -53,15 +53,17 @@ nano .env
 The required environment variables are:
 
 ```bash
-NEXTAUTH_URL=http://localhost:3000/api/v1/auth
-NEXTAUTH_SECRET=VERY_SENSITIVE_SECRET
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=VERY_SENSITIVE_SECRET
 MEILI_MASTER_KEY=VERY_SENSITIVE_MEILI_MASTER_KEY
 POSTGRES_PASSWORD=CUSTOM_POSTGRES_PASSWORD
 ```
 
-The only thing you MUST change here is `NEXTAUTH_SECRET`, `POSTGRES_PASSWORD`, and `MEILI_MASTER_KEY`, they all should be different secret phrases. The phrase should be wrapped in single or double quotes if any special characters are used.
+The only thing you MUST change here is `BETTER_AUTH_SECRET`, `POSTGRES_PASSWORD`, and `MEILI_MASTER_KEY`, they all should be different secret phrases. The phrase should be wrapped in single or double quotes if any special characters are used.
 
-The `NEXTAUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
+The `BETTER_AUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
+
+If your `.env` is from an older version, it can keep `NEXTAUTH_URL` and `NEXTAUTH_SECRET`; they still work.
 
 ##### 3. Run it!
 
@@ -76,6 +78,12 @@ After a few minutes (depending on your internet connection) you can access Linkw
 :::note
 
 The first account created on a new instance becomes its administrator. Create yours before making the instance publicly reachable, or set [`NEXT_PUBLIC_ADMIN`](/self-hosting/environment-variables) to choose a different account.
+
+:::
+
+:::warning
+
+Don't open port 3000 to the internet. To make Linkwarden publicly reachable, put it behind a [reverse proxy](/self-hosting/reverse-proxy) and [keep port 3000 private](/self-hosting/reverse-proxy#keep-port-3000-private). Linkwarden limits sign-in attempts by the visitor address the proxy passes on, so someone reaching it directly could get around those limits.
 
 :::
 
@@ -122,14 +130,16 @@ nano .env
 The required environment variables are:
 
 ```
-NEXTAUTH_SECRET=VERY_SENSITIVE_SECRET
-NEXTAUTH_URL=http://localhost:3000/api/v1/auth
+BETTER_AUTH_SECRET=VERY_SENSITIVE_SECRET
+BETTER_AUTH_URL=http://localhost:3000
 DATABASE_URL=postgresql://[USERNAME]:[PASSWORD]@localhost:[PORT]/[DATABASE]
 ```
 
-The only thing you MUST change here is `NEXTAUTH_SECRET` and `DATABASE_URL`.
+The only thing you MUST change here is `BETTER_AUTH_SECRET` and `DATABASE_URL`.
 
-The `NEXTAUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
+The `BETTER_AUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
+
+If your `.env` is from an older version, it can keep `NEXTAUTH_URL` and `NEXTAUTH_SECRET`; they still work.
 
 #### 4. Build the app and setup the database:
 
@@ -161,6 +171,12 @@ yarn concurrently:start
 :::warning
 
 The first account created on a new instance becomes its administrator. Create yours before making the instance publicly reachable, or set [`NEXT_PUBLIC_ADMIN`](/self-hosting/environment-variables) to choose a different account.
+
+:::
+
+:::warning
+
+Don't open port 3000 to the internet. To make Linkwarden publicly reachable, put it behind a [reverse proxy](/self-hosting/reverse-proxy) and [keep port 3000 private](/self-hosting/reverse-proxy#keep-port-3000-private). Linkwarden limits sign-in attempts by the visitor address the proxy passes on, so someone reaching it directly could get around those limits.
 
 :::
 

@@ -9,7 +9,7 @@
 
 <script>!function(){var o=window.location.pathname,a=o.toLowerCase();a!==o&&window.location.replace(a+window.location.search+window.location.hash)}()</script>
 <script src="https://linkwarden-meta.xyz/js/script.js" async defer="defer" data-domain="docs.linkwarden.app"></script><link rel="stylesheet" href="/assets/css/styles.11615de8.css">
-<script src="/assets/js/runtime~main.ee32382e.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.46e340fc.js" defer="defer"></script>
 <script src="/assets/js/main.473dd547.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -46,7 +46,7 @@
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="authentik">Authentik<a href="#authentik" class="hash-link" aria-label="Direct link to Authentik" title="Direct link to Authentik">​</a></h2>
 <p>The variables you need to configure to enable support for Authentik (OIDC):</p>
 <table><thead><tr><th>Environment Variable</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td>NEXT_PUBLIC_AUTHENTIK_ENABLED</td><td>-</td><td>If set to true, Authentik will be enabled and you&#x27;ll need to define the variables below.</td></tr><tr><td>AUTHENTIK_CUSTOM_NAME</td><td>-</td><td>Optionally set a custom provider name.</td></tr><tr><td>AUTHENTIK_ISSUER</td><td>-</td><td>This is the &quot;OpenID Configuration Issuer&quot; shown in the Provider Overview. Note that you must delete the &quot;/&quot; at the end of the URL. Should look like: <code>https://authentik.my-doma.in/application/o/linkwarden</code></td></tr><tr><td>AUTHENTIK_CLIENT_ID</td><td>-</td><td>Client ID copied from the Provider Overview screen in Authentik</td></tr><tr><td>AUTHENTIK_CLIENT_SECRET</td><td>-</td><td>Client Secret copied from the Provider Overview screen in Authentik</td></tr></tbody></table>
-<p>Administrators are required to also set the environment variable <code>BETTER_AUTH_URL=https://linkwarden.my-doma.in</code> (or <code>NEXTAUTH_URL=https://linkwarden.my-doma.in/api/v1/auth</code> in an older setup) during the linkwarden install process or in the docker ENV variables, and ensure a JWT signing key is selected in Authentik&#x27;s Providers settings (this can be the default self-signed authentik certificate). Note that the Authentik Provider &quot;Redirect URIs&quot; section can be left blank, it will autofill with a URL after the first time it is used. The URL will look like: <code>https://linkwarden.my-doma.in/api/v1/auth/callback/authentik</code></p>
+<p>Administrators are required to also set the environment variable <code>NEXTAUTH_URL=https://linkwarden.my-doma.in/api/v1/auth</code> (during the linkwarden install process or docker ENV variables) and ensure a JWT signing key is selected in Authentik&#x27;s Providers settings (this can be the default self-signed authentik certificate). Note that the Authentik Provider &quot;Redirect URIs&quot; section can be left blank, it will autofill with a URL after the first time it is used. The URL will look like: <code>https://linkwarden.my-doma.in/api/v1/auth/callback/authentik</code></p>
 <p>Authentik Setup Example:</p>
 <p>Create a Provider on Authentik with the following settings:</p>
 <img src="/img/authentik-setup/authentik-provider.png" alt="Authentik Provider Settings" width="500">

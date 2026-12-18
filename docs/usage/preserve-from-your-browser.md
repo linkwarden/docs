@@ -14,7 +14,7 @@ The way around it is to capture the page in the browser where you're already sig
 | ----------------------------------------------------- | --------------------------------------- | ---------------------------------------------- |
 | [Browser extension](#a-screenshot-from-the-extension) | A full-page screenshot                  | One checkbox while saving. Quickest option.    |
 | [SingleFile](#a-full-copy-with-singlefile)            | A complete, self-contained copy of the page | The highest fidelity, and feeds the other formats. |
-| [Upload a file](#a-pdf-or-image-you-already-have)     | A new Link built around your file       | A PDF or image you already have on disk.       |
+| [Upload a file](#a-file-you-already-have)            | A new Link built around your file       | A PDF, image, or HTML page you already have on disk. |
 
 ## A Screenshot from the Extension
 
@@ -30,13 +30,17 @@ This is the most complete option. It's also the most useful one, because an uplo
 
 Links created this way land in your **Unorganized** Collection, so move them afterwards if you keep things tidy.
 
-## A PDF or Image You Already Have
+## A File You Already Have
 
 In Linkwarden, find "**Upload file**" next to the new-link button in the sidebar. It's behind the <Icon name="three-dots" /> three-dot menu when the sidebar is expanded, and in the "**+**" menu when it's collapsed. Pick the file, choose a Collection, and optionally set a name, tags, and description under **More options**.
 
-PDF, PNG, and JPG are accepted, up to 10 MB by default. This is a good match for your browser's own **Print → Save as PDF**, which works on just about any page you can open, including one you had to sign in to read.
+PDF, PNG, JPG, and HTML are accepted, up to 10 MB by default. This is a good match for your browser's own **Print → Save as PDF**, which works on just about any page you can open, including one you had to sign in to read.
 
-The file becomes the whole Link, with no web address attached to it. If you want the Link to point back at the original article as well, use the [API form](#doing-it-yourself) below, which takes a `url` alongside the file.
+An HTML file should be self-contained, like the ones [SingleFile](/usage/upload-from-singlefile) saves. Your browser's **Save Page As** keeps the page's images and styles in a separate folder, which isn't uploaded with it.
+
+If the HTML file says which page it was saved from, as files from SingleFile, Chrome, Edge, and monolith do, the Link gets that address and is handled like any other upload with a URL, see [What Happens Next](#what-happens-next). An HTML file without one is kept as it is, like a PDF, and nothing else is made from it.
+
+Any other file becomes the whole Link, with no web address attached to it. If you want the Link to point back at the original article as well, use the [API form](#doing-it-yourself) below, which takes a `url` alongside the file.
 
 ## What Happens Next
 
@@ -53,6 +57,7 @@ A screenshot or PDF upload doesn't carry that benefit, since there's no page to 
 - **Screenshots can't be swapped between formats.** If a Link already has a PNG screenshot, a JPEG upload is refused, and the other way round.
 - **The readable view can't be uploaded.** Linkwarden derives it from the page content.
 - **Large pages hit the upload limit.** The cap is 10 MB by default. Self-hosters can raise it with `NEXT_PUBLIC_MAX_FILE_BUFFER`.
+- **"Prevent duplicate links" covers uploads too.** With it turned on in your [Link Settings](/usage/profile-settings#link-settings), a new upload whose address is already in your account is refused, SingleFile uploads included.
 
 :::caution
 
@@ -87,5 +92,28 @@ curl -X POST "https://cloud.linkwarden.app/api/v1/archives?format=4" \
   -F "file=@page.html" \
   -F "url=https://example.com/article"
 ```
+
+The same request takes the rest of the Link's details as optional fields, which is what the "**Upload file**" button sends:
+
+| Field | What it sets |
+| ----- | ------------ |
+| `url` | The page the file came from. Without one, the Link is the file itself. |
+| `name` | The name. Defaults to the page's title with a `url`, and to the file's name without one. |
+| `description` | The description. |
+| `collectionId` | The Collection, by ID. You need to be able to add Links to it. |
+| `collectionName` | The Collection, by name, when there's no `collectionId`. `Unorganized` is your existing one, and any other name makes a new Collection. With neither, the Link goes to **Unorganized**. |
+| `tags` | A tag. Repeat the field for each one. |
+
+```bash
+curl -X POST "https://cloud.linkwarden.app/api/v1/archives?format=2" \
+  -H "Authorization: Bearer <ACCESS_TOKEN>" \
+  -F "file=@report.pdf" \
+  -F "name=Quarterly report" \
+  -F "collectionId=12" \
+  -F "tags=finance" \
+  -F "tags=reports"
+```
+
+The Link is only created once the file is accepted, so a file that's turned down for its type, for being empty, or for going over the size limit leaves nothing behind.
 
 Add `&preview=true` to the first call to replace only the Link's banner image, which is what the "**Upload Banner**" button on a Link's details does. [Access tokens](/usage/profile-settings#access-tokens) are created in your settings.

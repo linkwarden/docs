@@ -26,14 +26,6 @@ A Link whose address points directly at a PDF or an image is handled differently
 
 :::
 
-## Cookie Banners and Ads
-
-Before it captures a page, Linkwarden clears the page's cookie banner and hides its ads, so they don't cover the content in your copies. A banner is accepted where Linkwarden knows how to do that for the site, and otherwise rejected or hidden. Ads are found with the same filter lists ad blockers use, then hidden on the page and left out of what's saved. Nothing is blocked from loading, so sites see an ordinary browser. Ads that aren't on the lists, such as a site's own sponsored articles, stay visible.
-
-To keep pages exactly as the site shows them, turn off **Hide cookies and ads** in [Archive Settings](/usage/profile-settings#archive-settings). Pages you [save from your browser](/usage/preserve-from-your-browser) are always kept as you saved them.
-
-On a self-hosted instance, the worker downloads the ad filter lists from GitHub the first time it needs them and again once a day. If it can't reach GitHub, pages are preserved with their ads.
-
 ## When Preservation Happens
 
 Saving a Link puts it in a queue. A background worker takes links from the queue a few at a time, opens each one in a real browser, and produces whichever formats you've enabled. Nothing is preserved at the moment you hit save, so a new Link usually shows its formats a short while later.

@@ -53,15 +53,15 @@ nano .env
 The required environment variables are:
 
 ```bash
-BETTER_AUTH_URL=http://localhost:3000
-BETTER_AUTH_SECRET=VERY_SENSITIVE_SECRET
+AUTH_URL=http://localhost:3000
+AUTH_SECRET=VERY_SENSITIVE_SECRET
 MEILI_MASTER_KEY=VERY_SENSITIVE_MEILI_MASTER_KEY
 POSTGRES_PASSWORD=CUSTOM_POSTGRES_PASSWORD
 ```
 
-The only thing you MUST change here is `BETTER_AUTH_SECRET`, `POSTGRES_PASSWORD`, and `MEILI_MASTER_KEY`, they all should be different secret phrases. The phrase should be wrapped in single or double quotes if any special characters are used.
+The only thing you MUST change here is `AUTH_SECRET`, `POSTGRES_PASSWORD`, and `MEILI_MASTER_KEY`, they all should be different secret phrases. The phrase should be wrapped in single or double quotes if any special characters are used.
 
-The `BETTER_AUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
+The `AUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
 
 If your `.env` is from an older version, it can keep `NEXTAUTH_URL` and `NEXTAUTH_SECRET`; they still work.
 
@@ -130,14 +130,14 @@ nano .env
 The required environment variables are:
 
 ```
-BETTER_AUTH_SECRET=VERY_SENSITIVE_SECRET
-BETTER_AUTH_URL=http://localhost:3000
+AUTH_SECRET=VERY_SENSITIVE_SECRET
+AUTH_URL=http://localhost:3000
 DATABASE_URL=postgresql://[USERNAME]:[PASSWORD]@localhost:[PORT]/[DATABASE]
 ```
 
-The only thing you MUST change here is `BETTER_AUTH_SECRET` and `DATABASE_URL`.
+The only thing you MUST change here is `AUTH_SECRET` and `DATABASE_URL`.
 
-The `BETTER_AUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
+The `AUTH_URL` should be changed to your domain name _only if you are hosting it somewhere else_.
 
 If your `.env` is from an older version, it can keep `NEXTAUTH_URL` and `NEXTAUTH_SECRET`; they still work.
 

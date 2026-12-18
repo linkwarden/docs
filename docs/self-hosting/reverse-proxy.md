@@ -157,10 +157,10 @@ sudo certbot renew --dry-run
 
 ## 6. Update Linkwarden's Environment Variables
 
-Edit your `.env` file and set (an older `.env` can set `NEXTAUTH_URL=https://app.example.com/api/v1/auth` instead of `BETTER_AUTH_URL`):
+Edit your `.env` file and set (an older `.env` can set `NEXTAUTH_URL=https://app.example.com/api/v1/auth` instead of `AUTH_URL`):
 
 ```bash
-BETTER_AUTH_URL=https://app.example.com
+AUTH_URL=https://app.example.com
 BASE_URL=https://app.example.com
 ```
 

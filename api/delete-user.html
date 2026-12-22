@@ -9,7 +9,7 @@
 
 <script>!function(){var o=window.location.pathname,a=o.toLowerCase();a!==o&&window.location.replace(a+window.location.search+window.location.hash)}()</script>
 <script src="https://linkwarden-meta.xyz/js/script.js" async defer="defer" data-domain="docs.linkwarden.app"></script><link rel="stylesheet" href="/assets/css/styles.11615de8.css">
-<script src="/assets/js/runtime~main.46e340fc.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.00fe11f3.js" defer="defer"></script>
 <script src="/assets/js/main.473dd547.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -33,8 +33,12 @@ Unauthorized
 
 </div></div><div class="openapi-skeleton md"></div></div><div role="tabpanel" class="tabItem_Ymn6" hidden=""><div><div style="margin-top:.5rem;margin-bottom:.5rem">
 
-Too many wrong passwords for this account, sent in `password` to confirm the deletion. This is the same limit as `POST /api/v1/session`.
+Too many requests from this client&#x27;s address with a `password` to confirm the deletion. In production, each address gets 3 every 10 seconds, counted together with the password prompts of `PUT /api/v1/users/{id}` and apart from signing in.
 
-</div></div><div class="openapi-skeleton md"></div></div></div></div></div><div class="col col--5 openapi-right-panel__container"><div class="openapi-skeleton lg"></div></div></div></div><div class="row"><div class="col col--7"></div></div></article><div class="row"><div class="col col--7"><nav class="pagination-nav docusaurus-mt-lg" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/api/update-user-preference"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Update user reading and theme preferences</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/api/get-worker-statistics"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Get worker statistics</div></a></nav></div></div></div></div></div></div></main></div></div></div></div>
+</div></div><details class="details_lb9f alert alert--info details_b_Ee openapi-markdown__details" data-collapsed="true" style="text-align:left;margin-bottom:1rem"><summary><strong>Response Headers</strong></summary><div><div class="collapsibleContent_i85q"><ul style="margin-left:1rem"><li class="schemaItem"><details><summary><strong>Retry-After</strong><span style="opacity:0.6"> <!-- -->integer</span></summary><div><div style="margin-top:.5rem;margin-bottom:.5rem">
+
+Seconds to wait before the next attempt.
+
+</div></div></details></li></ul></div></div></details><div class="openapi-skeleton md"></div></div></div></div></div><div class="col col--5 openapi-right-panel__container"><div class="openapi-skeleton lg"></div></div></div></div><div class="row"><div class="col col--7"></div></div></article><div class="row"><div class="col col--7"><nav class="pagination-nav docusaurus-mt-lg" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/api/update-user-preference"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Update user reading and theme preferences</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/api/get-worker-statistics"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Get worker statistics</div></a></nav></div></div></div></div></div></div></main></div></div></div></div>
 </body>
 </html>

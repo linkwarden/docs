@@ -9,7 +9,7 @@
 
 <script>!function(){var o=window.location.pathname,a=o.toLowerCase();a!==o&&window.location.replace(a+window.location.search+window.location.hash)}()</script>
 <script src="https://linkwarden-meta.xyz/js/script.js" async defer="defer" data-domain="docs.linkwarden.app"></script><link rel="stylesheet" href="/assets/css/styles.11615de8.css">
-<script src="/assets/js/runtime~main.46e340fc.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.00fe11f3.js" defer="defer"></script>
 <script src="/assets/js/main.473dd547.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -33,7 +33,7 @@ The credentials are correct but the user&#x27;s email address is not verified. A
 
 </div></div><div class="openapi-skeleton md"></div></div><div role="tabpanel" class="tabItem_Ymn6" hidden=""><div><div style="margin-top:.5rem;margin-bottom:.5rem">
 
-Too many wrong passwords for this account. The first 15 go through right away, then each attempt has to come at least 25 seconds after the last one. A correct password, a password reset or a password change starts the count over. The web login form and the password prompts for changing the email or password and for deleting the account share the same limit.
+Too many sign-in attempts from this client&#x27;s address. In production, each address gets 3 attempts every 10 seconds, whether the password is right or not, unless the server sets `DISABLE_AUTH_RATE_LIMIT=true`. The address comes from the `X-Forwarded-For` header when it holds exactly one address (or from the connection without one), and clients it can&#x27;t tell apart this way share a single count. The web login form has a limit of its own, and so do the password prompts for changing the email or password and for deleting the account.
 
 </div></div><details class="details_lb9f alert alert--info details_b_Ee openapi-markdown__details" data-collapsed="true" style="text-align:left;margin-bottom:1rem"><summary><strong>Response Headers</strong></summary><div><div class="collapsibleContent_i85q"><ul style="margin-left:1rem"><li class="schemaItem"><details><summary><strong>Retry-After</strong><span style="opacity:0.6"> <!-- -->integer</span></summary><div><div style="margin-top:.5rem;margin-bottom:.5rem">
 

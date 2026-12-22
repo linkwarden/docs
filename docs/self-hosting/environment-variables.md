@@ -10,12 +10,12 @@ After changing your `.env` file, run `docker compose up -d` to apply the changes
 
 ## Core Settings
 
-| Environment Variable | Default                             | Description                                                                                                                              |
-| -------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXTAUTH_URL`       | `http://localhost:3000/api/v1/auth` | Full NextAuth base URL. It must include the `/api/v1/auth` suffix so authentication and OAuth callbacks resolve correctly.               |
-| `NEXTAUTH_SECRET`    | -                                   | Secret used to sign sessions, JWTs, and preserved-content tokens. Set this to a long random value in every non-development deployment.   |
-| `DATABASE_URL`       | -                                   | PostgreSQL connection string used by Prisma and the web/worker apps. Required when using an external or manually managed database.       |
-| `POSTGRES_PASSWORD`  | -                                   | Password for the bundled PostgreSQL container in the default Docker Compose setup. Compose uses it to build the internal `DATABASE_URL`. |
+| Environment Variable | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH_URL`           | -       | The address people open Linkwarden at, for example `https://links.example.com`. It's used for sign-in redirects and SSO callbacks, and decides whether session cookies are marked secure (only for an `https://` address). Older setups can keep `NEXTAUTH_URL` instead, with or without its `/api/v1/auth` ending.                                                                                                                                                        |
+| `AUTH_SECRET`        | -       | Secret used to sign sessions and to encrypt API keys, app sessions and preserved-content links. Set this to a long random value (for example from `openssl rand -base64 32`) in every non-development deployment. Older setups can keep `NEXTAUTH_SECRET` instead, or move its value here. A different value signs out the browsers that signed in since the update, and API keys and app sessions made with the old value stop working once `NEXTAUTH_SECRET` is removed. |
+| `DATABASE_URL`       | -       | PostgreSQL connection string used by Prisma and the web/worker apps. Required when using an external or manually managed database.                                                                                                                                                                                                                                                                                                                                         |
+| `POSTGRES_PASSWORD`  | -       | Password for the bundled PostgreSQL container in the default Docker Compose setup. Compose uses it to build the internal `DATABASE_URL`.                                                                                                                                                                                                                                                                                                                                   |
 
 ## Runtime, Upload, and Archiving
 
@@ -23,10 +23,11 @@ After changing your `.env` file, run `docker compose up -d` to apply the changes
 | ------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `PAGINATION_TAKE_COUNT`                     | `50`               | Number of links or tags fetched per paginated request.                                                                                                                                                                        |
 | `STORAGE_FOLDER`                            | `data`             | Local folder used for archives, previews, and uploaded files when S3-compatible storage is not configured.                                                                                                                    |
-| `AUTOSCROLL_TIMEOUT`                        | `30`               | Maximum time, in seconds, spent auto-scrolling a page before screenshot/PDF capture continues.                                                                                                                                |
+| `AUTOSCROLL_TIMEOUT`                        | `30`               | Maximum time, in seconds, spent auto-scrolling a page before the screenshot, PDF and webpage captures continue.                                                                                                               |
 | `NEXT_PUBLIC_DISABLE_REGISTRATION`          | `false`            | Disables self-service account registration when set to `true`.                                                                                                                                                                |
 | `NEXT_PUBLIC_CREDENTIALS_ENABLED`           | `true`             | Enables username/password sign-in when not set to `false`.                                                                                                                                                                    |
 | `DISABLE_NEW_SSO_USERS`                     | `false`            | Blocks first-time sign-ins from SSO providers while still allowing already linked SSO accounts to authenticate.                                                                                                               |
+| `DISABLE_AUTH_RATE_LIMIT`                   | `false`            | Turns off the limits on signing in when set to `true`. See [Sign-in limits](/self-hosting/reverse-proxy#sign-in-limits) for when Linkwarden can't tell clients apart and needs this.                                          |
 | `MAX_LINKS_PER_USER`                        | `30000`            | Maximum number of links a collection owner can store.                                                                                                                                                                         |
 | `ARCHIVE_TAKE_COUNT`                        | `5`                | Number of links processed per background archiving or auto-tagging batch.                                                                                                                                                     |
 | `BROWSER_TIMEOUT`                           | `5`                | Hard timeout, in minutes, for a single browser-based preservation job.                                                                                                                                                        |
@@ -58,7 +59,7 @@ After changing your `.env` file, run `docker compose up -d` to apply the changes
 | `ALLOW_INSECURE_TLS`                        | `false`            | Disables TLS certificate verification for Playwright and server-side fetches. Use only for trusted internal services.                                                                                                         |
 | `NEXT_PUBLIC_USER_CONTENT_DOMAIN`           | -                  | Separate origin used to serve preserved content through short-lived signed URLs, for example `https://content.example.com`.                                                                                                   |
 
-[^1]: When `PLAYWRIGHT_WS_URL` is set, page requests are validated against the internal-address blocklist and then fetched by the remote browser itself. Because the browser resolves DNS on its own, run it on a network segment that cannot reach anything sensitive, the same as any other service that fetches untrusted URLs. Without `PLAYWRIGHT_WS_URL`, all page requests are fetched by the worker with DNS pinned to a validated IP.
+[^1]: When `PLAYWRIGHT_WS_URL` is set, page requests are validated against the internal-address blocklist and then fetched by the remote browser itself. Because the browser resolves DNS on its own, and that check doesn't see everything a page can open (WebSockets started from workers, speculation rules prefetches, WebRTC and WebTransport), run it on a network segment that cannot reach anything sensitive, the same as any other service that fetches untrusted URLs. Without `PLAYWRIGHT_WS_URL`, the local browser fetches pages through a proxy inside the worker that connects only to validated IPs. With `PROXY` set, page requests are fetched by the worker instead and then sent through that proxy.
 
 ## AI Settings
 
@@ -141,18 +142,20 @@ Make sure to define the correct protocol for your SMTP port:
 | `NEXT_PUBLIC_EMAIL_PROVIDER` | `false` | Enables email-provider features in the UI and related account flows. Normally used together with `EMAIL_FROM`, `EMAIL_SERVER`, and `BASE_URL`. |
 | `EMAIL_FROM`                 | -       | Sender address used for verification, invitation, and password-reset emails.                                                                   |
 | `EMAIL_SERVER`               | -       | URL-encoded SMTP connection string, for example `smtp://user:password@host:587`.                                                               |
-| `BASE_URL`                   | -       | Public base URL of your app, for example `https://example.com`. Unlike `NEXTAUTH_URL`, this should not include `/api/v1/auth`.                 |
+| `BASE_URL`                   | -       | Public base URL of your app, for example `https://example.com`, used for the links in emails. It doesn't include `/api/v1/auth`.               |
 
 ## Proxy and PDF Settings
 
-| Environment Variable | Default | Description                                                                                                     |
-| -------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `PROXY`              | -       | Proxy URL used for server-side fetches and Playwright browser traffic. HTTP(S) and SOCKS proxies are supported. |
-| `PROXY_USERNAME`     | -       | Optional proxy username.                                                                                        |
-| `PROXY_PASSWORD`     | -       | Optional proxy password.                                                                                        |
-| `PROXY_BYPASS`       | -       | Optional proxy bypass list passed to Playwright for browser requests.                                           |
-| `PDF_MARGIN_TOP`     | `15px`  | Top margin used when generating archived PDFs.                                                                  |
-| `PDF_MARGIN_BOTTOM`  | `15px`  | Bottom margin used when generating archived PDFs.                                                               |
+| Environment Variable | Default | Description                                                                                                         |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `PROXY`              | -       | Proxy URL used for server-side fetches and Playwright browser traffic. HTTP(S) and SOCKS proxies are supported.[^2] |
+| `PROXY_USERNAME`     | -       | Optional proxy username.                                                                                            |
+| `PROXY_PASSWORD`     | -       | Optional proxy password.                                                                                            |
+| `PROXY_BYPASS`       | -       | Optional proxy bypass list passed to Playwright for browser requests.                                               |
+| `PDF_MARGIN_TOP`     | `15px`  | Top margin used when generating archived PDFs.                                                                      |
+| `PDF_MARGIN_BOTTOM`  | `15px`  | Bottom margin used when generating archived PDFs.                                                                   |
+
+[^2]: Some of what a page opens, such as WebSockets started from workers, goes to the proxy without Linkwarden's internal-address check, and hosts in `PROXY_BYPASS` are reached directly. Use a proxy that can't reach your internal network, and keep internal hosts out of `PROXY_BYPASS`.
 
 ## SSO Providers
 

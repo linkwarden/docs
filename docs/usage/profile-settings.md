@@ -54,6 +54,8 @@ Which formats Linkwarden preserves for every new Link: **Screenshot**, **Webpage
 
 Below that you can set preservation rules per Tag, which override the global ones. This is useful when you want full preservation for a handful of Tags and something lighter everywhere else. Turning formats off is also the most effective way to cut resource usage on a small server, see [Running a Lighter Setup](/self-hosting/lighter-setup).
 
+**Hide cookies and ads** clears cookie banners and hides ads before a page is preserved. It's on by default. Turn it off to keep pages as the site shows them, see [Cookie Banners and Ads](/usage/preservation#cookie-banners-and-ads).
+
 ### Link Settings
 
 - **Prevent duplicate links**: refuses a new Link if its address is already in your account.

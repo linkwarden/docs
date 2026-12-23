@@ -40,8 +40,8 @@ If you're running on a smaller machine, or want to know where the memory and dis
 
 ```bash
 mkdir linkwarden && cd linkwarden
-curl -O https://raw.githubusercontent.com/linkwarden/linkwarden/refs/heads/main/docker-compose.yml
-curl -L https://raw.githubusercontent.com/linkwarden/linkwarden/refs/heads/main/.env.sample -o ".env"
+curl -fLO https://github.com/linkwarden/linkwarden/releases/latest/download/docker-compose.yml
+curl -fL https://github.com/linkwarden/linkwarden/releases/latest/download/env.sample -o ".env"
 ```
 
 ##### 2. Configure the Environment Variables
@@ -111,7 +111,10 @@ The Manual Installation is targeted towards a more technical audience, to take a
 ```bash
 git clone https://github.com/linkwarden/linkwarden.git
 cd linkwarden
+git checkout "$(git tag -l 'v[0-9]*' --sort=-v:refname | head -n 1)"
 ```
+
+The last command switches to the newest release, since the `main` branch can have changes that aren't released yet.
 
 #### 2. Install the necessary dependancies
 

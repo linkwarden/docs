@@ -67,12 +67,15 @@ Pinning is useful if you want to choose when to move, and it's also what makes a
 For a [manual install](/self-hosting/setup#manual-installation), from your clone:
 
 ```bash
-git pull
+git fetch --tags
+git checkout "$(git tag -l 'v[0-9]*' --sort=-v:refname | head -n 1)"
 yarn workspaces focus linkwarden @linkwarden/web @linkwarden/worker
 yarn prisma:generate
 yarn web:build
 yarn prisma:deploy
 ```
+
+The first two commands switch to the newest release. Don't use `git pull` for this, since the `main` branch can have changes that aren't released yet.
 
 Then restart the app:
 

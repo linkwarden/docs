@@ -61,6 +61,12 @@ After changing your `.env` file, run `docker compose up -d` to apply the changes
 
 [^1]: When `PLAYWRIGHT_WS_URL` is set, page requests are validated against the internal-address blocklist and then fetched by the remote browser itself. Because the browser resolves DNS on its own, and that check doesn't see everything a page can open (WebSockets started from workers, speculation rules prefetches, WebRTC and WebTransport), run it on a network segment that cannot reach anything sensitive, the same as any other service that fetches untrusted URLs. Without `PLAYWRIGHT_WS_URL`, the local browser fetches pages through a proxy inside the worker that connects only to validated IPs. With `PROXY` set, page requests are fetched by the worker instead and then sent through that proxy.
 
+### Archiving with remote Chromium
+
+Set `PLAYWRIGHT_WS_URL` in the worker environment to the complete browser-level CDP WebSocket URL. A Playwright server WebSocket speaks a different protocol. For a hosted Chromium example, see [how Cloudbrowser creates a browser CDP connection](https://cloudbrowser.tv/virtual-browser#virtual-browser-automation). Keep any credential-bearing URL in your deployment’s secrets.
+
+The worker opens a new browser context for each archive. Tabs and logins in the remote browser’s default profile are separate from the archive context. For a first check, archive a public page that the browser can reach and open its screenshot or PDF.
+
 ## AI Settings
 
 These variables are used for AI-powered tag generation. If multiple providers are configured, Linkwarden currently tries them in this order: OpenAI-compatible, Azure OpenAI, Anthropic, Ollama, OpenRouter, then Perplexity.

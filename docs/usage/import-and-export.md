@@ -35,7 +35,7 @@ What carries over:
 
 ## From Linkwarden
 
-Select "**From Linkwarden**" and pick the `backup.json` file produced by **Export Data** on another instance or account.
+Select "**From Linkwarden**" and pick the `backup_linkwarden_YYYYMMDD_HHMMSS.json` file produced by **Export Data** on another instance or account. Older Linkwarden exports may be named `backup.json`.
 
 Collections, Links, Tags, descriptions, dates, and pinned Links are all restored. Two things are not: Collections come back as a flat list rather than a nested one, and preserved files aren't in the backup, so screenshots, PDFs, and page snapshots are regenerated rather than copied.
 
@@ -77,6 +77,6 @@ Beyond that, there's the [API](/api/create-link), which is how the browser exten
 
 ## Exporting Your Data
 
-Click "**Export Data**" in the same section to download a `backup.json` file containing your account settings, Collections, Links, Tags, pinned Links, and RSS subscriptions.
+Click "**Export Data**" in the same section to download a `backup_linkwarden_YYYYMMDD_HHMMSS.json` file containing your account settings, Collections, Links, Tags, pinned Links, and RSS subscriptions. The timestamp is in UTC.
 
 The file is metadata only. Preserved screenshots, PDFs, and page snapshots are not included, so treat it as a way to move your library rather than as a full backup of an instance. Self-hosters who want everything should back up the database along with the storage folder.
